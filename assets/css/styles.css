@@ -1,0 +1,474 @@
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #333;
+}
+
+.fs-7 {
+    font-size: 13px;
+}
+
+.text-sm {
+    font-size: 12px;
+}
+
+/* Header */
+.fe-header {
+    background: linear-gradient(to right, #2e87a2, #47accc);
+    height: 60px;
+    border-bottom: 2px solid #236c84;
+}
+
+.colorama-logo {
+    background: radial-gradient(circle, #e64a19, #0288d1, #7cb342);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.2;
+    padding-top: 5px;
+    font-weight: bold;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+    text-shadow: 1px 1px 1px #000;
+}
+
+.colorama-logo small {
+    font-size: 8px;
+    display: block;
+}
+
+.fe-breadcrumb {
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-size: 12px;
+    color: #2e87a2;
+}
+
+.fe-breadcrumb a {
+    color: #2e87a2;
+}
+
+/* Panels */
+.fe-panel {
+    border: 1px solid #b3d4e0;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.fe-panel-header {
+    background-color: #3a97b9;
+    color: white;
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.fe-panel-body {
+    padding: 15px;
+}
+
+.fe-panel-footer {
+    background-color: #f5f5f5;
+    padding: 10px 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Tables */
+.fe-table th {
+    background-color: #3a97b9;
+    color: white;
+    border-color: #2a7e9c;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.fe-table td {
+    border-color: #ddd;
+    vertical-align: middle;
+}
+
+.fe-form-table th {
+    font-weight: normal;
+    font-size: 12px;
+}
+
+.fe-form-table td {
+    padding: 2px !important;
+}
+
+.fe-label-bg {
+    background-color: #3a97b9 !important;
+}
+
+.w-40 {
+    width: 40%;
+}
+
+.w-50 {
+    width: 50%;
+}
+
+/* Inputs Element */
+.fe-input {
+    border-radius: 0;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.fe-input[readonly] {
+    background-color: #f9f9f9;
+}
+
+.fe-label-text {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+/* Buttons */
+.fe-btn {
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 12px;
+}
+
+.fe-btn-blue {
+    background: linear-gradient(to bottom, #1066c1, #0b4e94);
+    color: white;
+    border: 1px solid #083c72;
+}
+
+.fe-btn-green {
+    background: linear-gradient(to bottom, #5cb85c, #449d44);
+    color: white;
+    border: 1px solid #398439;
+}
+
+.fe-btn-red {
+    background: linear-gradient(to bottom, #d9534f, #c9302c);
+    color: white;
+    border: 1px solid #ac2925;
+}
+
+.fe-btn-orange {
+    background: linear-gradient(to bottom, #f0ad4e, #ec971f);
+    color: white;
+    border: 1px solid #d58512;
+}
+
+.btn-fe-green {
+    background-color: #198754;
+    color: white;
+    border: 1px solid #146c43;
+}
+
+.btn-fe-green:hover {
+    background-color: #146c43;
+    color: white;
+}
+
+.btn-fe-orange {
+    background-color: #fd7e14;
+    color: white;
+    border: 1px solid #cc6610;
+}
+
+.btn-fe-orange:hover {
+    background-color: #e27112;
+    color: white;
+}
+
+.btn-fe-red {
+    background-color: #dc3545;
+    color: white;
+    border: 1px solid #b02a37;
+}
+
+.btn-fe-red:hover {
+    background-color: #b02a37;
+    color: white;
+}
+
+.btn-fe-green:disabled,
+.btn-fe-orange:disabled,
+.btn-fe-red:disabled {
+    opacity: 0.5;
+}
+
+.text-teal {
+    color: #2e87a2;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 3px;
+}
+
+.status-pending {
+    background-color: #fcf8e3;
+    color: #8a6d3b;
+    border: 1px solid #faebcc;
+}
+
+.status-approved {
+    background-color: #dff0d8;
+    color: #3c763d;
+    border: 1px solid #d6e9c6;
+}
+
+.status-edited {
+    background-color: #d9edf7;
+    color: #31708f;
+    border: 1px solid #bce8f1;
+}
+
+.status-rejected {
+    background-color: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+}
+
+.status-pending-senior {
+    background-color: #e8f4fd;
+    color: #0b4e94;
+    border: 1px solid #b3d4e0;
+}
+
+.bg-teal {
+    background-color: #3a97b9 !important;
+}
+
+.row-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* Sidebar Navigation */
+.fe-page-wrapper {
+    min-height: calc(100vh - 60px);
+}
+
+.fe-sidebar {
+    width: 60px;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    flex-shrink: 0;
+    transition: width 0.3s ease;
+    overflow: visible;
+    z-index: 1000;
+}
+
+.fe-sidebar:hover {
+    width: 250px;
+}
+
+.sidebar-top-icon {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.sidebar-top-icon .fa-th-large {
+    color: #6c7a89 !important;
+}
+
+.fe-nav-menu,
+.fe-submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fe-nav-item>.fe-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+}
+
+.fe-nav-item>.fe-nav-link:hover {
+    background-color: #e9ecef;
+}
+
+.fe-nav-item>.fe-nav-link .nav-text {
+    font-size: 13px;
+    margin-left: 10px;
+    color: #0b4e94;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.fe-sidebar:hover .nav-text {
+    opacity: 1;
+}
+
+.fe-nav-item {
+    position: relative;
+}
+
+.fe-sidebar:not(:hover) .fa-chevron-right {
+    display: none;
+}
+
+.fe-submenu {
+    display: none;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    width: 230px;
+    z-index: 1100;
+}
+
+/* Hover flyout logic */
+.fe-nav-item:hover .fe-submenu {
+    display: block;
+    position: absolute;
+    left: 100%;
+    top: 0;
+}
+
+.fe-submenu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #555;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.fe-submenu li a:hover {
+    background-color: #f0f8ff;
+    color: #0b4e94;
+}
+
+.fe-submenu li.active a {
+    font-weight: bold;
+    color: #2e87a2;
+}
+
+.fe-main-area {
+    background-color: #fcfcfc;
+}
+
+/* --- Phase 8: High-Fidelity Credit Info UI --- */
+
+.fe-identity-bar {
+    background-color: #d9edf7;
+    border-bottom: 2px solid #bce8f1;
+    padding: 8px 15px;
+    font-size: 13px;
+    color: #31708f;
+    display: flex;
+    align-items: center;
+}
+
+.fe-identity-field {
+    margin-right: 25px;
+}
+
+.fe-identity-label {
+    font-weight: bold;
+    color: #2e87a2;
+}
+
+.fe-identity-value {
+    color: #333;
+}
+
+/* Dense 3-column form layout */
+.fe-form-col {
+    padding: 0 10px;
+}
+
+.fe-dense-row {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 2px;
+}
+
+.fe-dense-label {
+    flex: 0 0 160px;
+    background-color: #3a97b9;
+    color: white;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    border: 1px solid #2a7e9c;
+    min-height: 24px;
+}
+
+.fe-dense-input-wrap {
+    flex: 1;
+}
+
+.fe-dense-input {
+    border-radius: 0;
+    border: 1px solid #ccc;
+    font-size: 11px;
+    padding: 2px 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 24px;
+}
+
+.fe-dense-input:focus {
+    outline: 2px solid #5da5c5;
+}
+
+/* Tabs */
+.fe-tabs-legacy .nav-link {
+    background-color: #e9ecef;
+    color: #666;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    margin-right: 2px;
+    border-radius: 4px 4px 0 0;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 12px;
+}
+
+.fe-tabs-legacy .nav-link.active {
+    background-color: #5da5c5 !important;
+    color: white !important;
+    border-color: #4a8da8;
+}
+
+/* Footer Action Bar */
+.fe-footer-actions {
+    position: fixed;
+    bottom: 0;
+    left: 60px; /* sidebar width */
+    right: 0;
+    background-color: #34495e;
+    padding: 8px 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+    transition: left 0.3s ease;
+}
+
+.fe-sidebar:hover + .fe-main-area .fe-footer-actions {
+    left: 250px;
+}
+
+.fe-footer-actions .btn {
+    border-radius: 2px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Limit Auto Check | Finance Enterprise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="fe-header d-flex align-items-center px-3">
+        <div class="logo-area d-flex align-items-center">
+            <div class="colorama-logo">B & S<br><small>COLORAMA</small></div>
+            <h2 class="ms-4 text-white mb-0 fw-bold">FINANCE ENTERPRISE</h2>
+        </div>
+        <div class="ms-auto d-flex align-items-center">
+            <div class="me-3">
+                <select id="roleSwitcher" class="form-select form-select-sm border-0 bg-teal text-white fw-bold" onchange="switchRole(this.value)" style="background-color: rgba(255,255,255,0.1); cursor: pointer;">
+                    <option value="CreditManager" class="text-dark">Role: Credit Control Manager</option>
+                    <option value="SeniorManager" class="text-dark">Role: Senior Management</option>
+                </select>
+            </div>
+            <div class="user-info text-white">
+                <small>Welcome,<br>CHRSIL <i class="fas fa-caret-down"></i></small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Wrapper -->
+    <div class="fe-page-wrapper d-flex flex-grow-1">
+
+        <!-- Sidebar Navigation -->
+        <nav class="fe-sidebar">
+            <div class="sidebar-top-icon">
+                <i class="fas fa-th-large text-secondary fa-lg"></i>
+            </div>
+            <ul class="fe-nav-menu">
+                <li class="fe-nav-item">
+                    <a href="#" class="fe-nav-link">
+                        <i class="fas fa-user-circle text-primary"></i> <span class="nav-text">Customer</span> <i
+                            class="fas fa-chevron-right ms-auto ms-2 fs-7 float-end mt-1"></i>
+                    </a>
+                    <!-- Flyout Submenu -->
+                    <ul class="fe-submenu" id="customerMenu">
+                        <li><a href="#">Customer Creation</a></li>
+                        <li><a href="#">Payment Allocation</a></li>
+                        <li><a href="#">Direct Debit</a></li>
+                        <li><a href="#">Payment Offset</a></li>
+                        <li><a href="#">Payment Rollback</a></li>
+                        <li><a href="#">Customer Reports <i class="fas fa-chevron-down float-end mt-1 fs-7"></i></a>
+                        </li>
+                        <li><a href="#">Price Group Details</a></li>
+                        <li><a href="#">Credit Analyst</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Basic Data for Customer</a></li>
+                        <li><a href="#">Monthly Account Validation</a></li>
+                        <li><a href="valuation.html">Customer Valuation</a></li>
+                        <li><a href="credit_info.html">Customer Credit Info</a></li>
+                        <li class="active"><a href="index.html">Credit Limit Auto Check</a></li>
+                        <li><a href="audit.html">Auto Check Audit Log</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="fe-main-area flex-grow-1">
+            <!-- Breadcrumb -->
+            <div class="fe-breadcrumb px-3 py-1">
+                <i class="fas fa-home"></i> CS-Management <i class="fas fa-chevron-right ms-2 me-2"></i> <strong>Credit
+                    Limit Auto Check</strong>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="container-fluid py-3 main-content">
+                <!-- Panel -->
+                <div class="fe-panel">
+                    <div class="fe-panel-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <span><i class="fas fa-list"></i> Auto Credit Limit Review</span>
+                            <button class="btn btn-sm btn-info ms-2 rounded-circle p-1"
+                                style="width:24px; height:24px; line-height:1;" data-bs-toggle="modal"
+                                data-bs-target="#infoModal" title="View Filtering Criteria Requirements">
+                                <i class="fas fa-info text-white" style="font-size: 10px;"></i>
+                            </button>
+                        </div>
+                        <div id="globalSubmitContainer">
+                            <a href="audit.html" class="btn btn-sm btn-secondary me-2"><i class="fas fa-history"></i>
+                                View Audit Log</a>
+                            <button class="btn btn-sm btn-fe-green" onclick="submitAll()"><i
+                                    class="fas fa-check-double"></i> Final Submit</button>
+                        </div>
+                    </div>
+                    <div class="fe-panel-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <p class="text-muted mb-0"><small>Review the system-generated potential credit limit
+                                    increases below.
+                                    Approve, Edit, or Reject them before conducting a final submit.</small></p>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#filterPanel">
+                                <i class="fas fa-filter"></i> Filters
+                            </button>
+                        </div>
+
+                        <!-- Advanced Filter Panel -->
+                        <div class="collapse show mb-3" id="filterPanel">
+                            <div class="card card-body bg-light border-0 shadow-sm p-3">
+                                <div class="row g-2">
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Search Account</label>
+                                        <input type="text" id="filterAccountId"
+                                            class="form-control form-control-sm fe-input" placeholder="Account ID...">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Status</label>
+                                        <select id="filterStatus" class="form-select form-select-sm fe-input">
+                                            <option value="">All Statuses</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Approved (Edited)">Approved (Edited)</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Term</label>
+                                        <select id="filterTerms" class="form-select form-select-sm fe-input">
+                                            <option value="">All Terms</option>
+                                            <option>30N</option>
+                                            <option>30E</option>
+                                            <option>60E</option>
+                                            <option>90E</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Current Limit (Range)</label>
+                                        <div class="d-flex gap-1">
+                                            <input type="number" id="filterLimitMin"
+                                                class="form-control form-control-sm fe-input" placeholder="Min">
+                                            <input type="number" id="filterLimitMax"
+                                                class="form-control form-control-sm fe-input" placeholder="Max">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Suggested (Range)</label>
+                                        <div class="d-flex gap-1">
+                                            <input type="number" id="filterSuggMin"
+                                                class="form-control form-control-sm fe-input" placeholder="Min">
+                                            <input type="number" id="filterSuggMax"
+                                                class="form-control form-control-sm fe-input" placeholder="Max">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="fe-label-text text-secondary mb-1">Potential % (Range)</label>
+                                        <div class="d-flex gap-1">
+                                            <input type="number" id="filterPotMin"
+                                                class="form-control form-control-sm fe-input" placeholder="Min">
+                                            <input type="number" id="filterPotMax"
+                                                class="form-control form-control-sm fe-input" placeholder="Max">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-2 d-flex justify-content-end gap-2">
+                                        <button class="btn btn-sm btn-secondary px-3"
+                                            onclick="resetFilters()">Reset</button>
+                                        <button class="btn btn-sm btn-primary px-3 fe-btn-blue"
+                                            onclick="applyFilters()">Apply Filters</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table fe-table table-hover table-sm align-middle mb-0" id="autoCheckTable">
+                                <thead>
+                                    <tr>
+                                        <!-- Checkbox column omitted for auto-list, but could be added for batch -->
+                                        <th>Customer Account</th>
+                                        <th>Customer Name</th>
+                                        <th>Group / Individual</th>
+                                        <th>Linked Accounts</th>
+                                        <th>Account Type</th>
+                                        <th>Account Age</th>
+                                        <th>Credit Terms</th>
+                                        <th>Current Credit Limit</th>
+                                        <th>Total Bal</th>
+                                        <th>Limit Vs Potential (%)</th>
+                                        <th>Current Ratio</th>
+                                        <th>Payment History</th>
+                                        <th>Risk Level</th>
+                                        <th>Suggested Limit</th>
+                                        <th>Status</th>
+                                        <th class="text-center" style="width: 120px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Populated by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Modal -->
+            <div class="modal fe-modal fade" id="editModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content border-0">
+                        <div class="modal-header fe-panel-header">
+                            <h5 class="modal-title m-0"><i class="fas fa-edit"></i> Edit Suggested Limit</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form id="editForm" onsubmit="event.preventDefault(); saveEdit();">
+                            <div class="modal-body fe-panel-body">
+                                <div class="mb-3">
+                                    <label class="fe-label-text text-muted">Customer Account</label>
+                                    <input type="text" class="form-control fe-input bg-light" id="editAccountId"
+                                        readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="fe-label-text text-muted">Current Credit Limit</label>
+                                    <input type="text" class="form-control fe-input bg-light" id="editCurrentLimit"
+                                        readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="fe-label-text text-muted">Suggested Limit (Calculated)</label>
+                                    <input type="number" step="0.01" class="form-control fe-input"
+                                        id="editPotentialLimit" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="fe-label-text text-danger fw-bold">Mandatory Reason for Editing
+                                        *</label>
+                                    <select class="form-select fe-input" id="editReason" required
+                                        onchange="toggleOtherReason('edit')">
+                                        <option value="">Select a reason...</option>
+                                        <option value="Negative Valuation">Negative Valuation</option>
+                                        <option value="Bad Payment history">Bad Payment history</option>
+                                        <option value="Legal history">Legal history</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                    <div id="editOtherContainer" style="display:none;" class="mt-2">
+                                        <label class="fe-label-text text-danger fw-bold">Please specify *</label>
+                                        <textarea class="form-control fe-input" id="editReasonOther" rows="2"
+                                            placeholder="Enter manual reason..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer fe-panel-footer">
+                                <button type="button" class="btn btn-secondary fe-btn"
+                                    data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-fe-green py-1 px-3">Save & Approve</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reject Modal -->
+            <div class="modal fe-modal fade" id="rejectModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content border-0">
+                        <div class="modal-header bg-danger border-danger text-white">
+                            <h5 class="modal-title m-0">Reject Credit Increase</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body fe-panel-body">
+                            <form id="rejectForm">
+                                <input type="hidden" id="rejectAccountId">
+                                <p>Are you sure you want to reject the credit increase for <strong
+                                        id="rejectCustomerName"></strong>?</p>
+                                <div class="mb-3">
+                                    <label class="form-label fe-label-text text-danger">Reason for Rejection (Mandatory)
+                                        *</label>
+                                    <select class="form-select fe-input border-danger" id="rejectReason" required
+                                        onchange="toggleOtherReason('reject')">
+                                        <option value="">Select a reason...</option>
+                                        <option value="Negative Valuation">Negative Valuation</option>
+                                        <option value="Bad Payment history">Bad Payment history</option>
+                                        <option value="Legal history">Legal history</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                    <div id="rejectOtherContainer" style="display:none;" class="mt-2">
+                                        <label class="fe-label-text text-danger fw-bold">Please specify *</label>
+                                        <textarea class="form-control fe-input border-danger" id="rejectReasonOther"
+                                            rows="2" placeholder="Enter manual reason..."></textarea>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer fe-panel-footer">
+                            <button type="button" class="btn btn-secondary fe-btn"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-danger fe-btn-red"
+                                onclick="saveReject()">Reject</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Modal (Criteria Requirements) -->
+            <div class="modal fe-modal fade" id="infoModal" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content border-0">
+                        <div class="modal-header bg-info text-white">
+                            <h5 class="modal-title m-0"><i class="fas fa-info-circle"></i> Screen Requirements for
+                                Reviewers & Developers</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body fe-panel-body" style="max-height: 70vh; overflow-y: auto;">
+
+                            <h6 class="fw-bold text-secondary border-bottom pb-1 mb-2">1. Background Scheduled Process
+                                (Data Source)</h6>
+                            <p class="mb-2 text-sm">The background job pulls existing customer accounts based on the
+                                following automated criteria:</p>
+                            <ol class="text-muted text-sm mb-3">
+                                <li>Pull customers who have spent <strong>80% and above</strong> of their existing
+                                    credit limit.</li>
+                            </ol>
+
+                            <h6 class="fw-bold text-secondary border-bottom pb-1 mb-2">2. Data Grid Columns</h6>
+                            <ul class="text-muted text-sm mb-3">
+                                <li><strong>Customer Account:</strong> Hyperlink to view valuation details.</li>
+                                <li><strong>Customer Name</strong></li>
+                                <li><strong>Group / Individual:</strong> Indicates account structure.</li>
+                                <li><strong>Linked Accounts:</strong> Comma-separated account numbers for group
+                                    exposure.</li>
+                                <li><strong>Account Type:</strong> Pharmacy, Wholesale, etc.</li>
+                                <li><strong>Credit Terms:</strong> Standard pharma terms (30N, 30E, 60E, 90E).</li>
+                                <li><strong>Current Credit Limit:</strong> Total existing credit.</li>
+                                <li><strong>Total Bal:</strong> Current ledger balance.</li>
+                                <li><strong>Limit Vs Potential:</strong> Calculation (B&S Valuation - Current Limit).
+                                </li>
+                                <li><strong>Current Ratio / Payment History / Risk Level:</strong> Key risk indicators.
+                                </li>
+                                <li><strong>Suggested Limit:</strong> Algorithmic output rounded to nearest 1,000.</li>
+                                <li><strong>Status & Actions:</strong> Approve, Edit (reason required), or Reject
+                                    (reason required).</li>
+                            </ul>
+
+                            <h6 class="fw-bold text-secondary border-bottom pb-1 mb-2">3. Functions / Actions (Per Row)
+                            </h6>
+                            <ul class="text-muted text-sm mb-3">
+                                <li><strong>Approve (Green Check):</strong> Immediately marks the proposed credit as
+                                    "Approved".</li>
+                                <li><strong>Edit (Orange Pencil):</strong> Opens a prompt/modal allowing the user to
+                                    edit the <em>Potential Further Credit</em> amount. <strong>Requires a mandatory
+                                        reason.</strong> Status becomes "Approved (Edited)".</li>
+                                <li><strong>Reject (Red Cross):</strong> Rejects the proposed credit increase.
+                                    <strong>Requires a mandatory reason.</strong> Status becomes "Rejected".
+                                </li>
+                            </ul>
+
+                            <h6 class="fw-bold text-secondary border-bottom pb-1 mb-2">4. Final Submission & Audit</h6>
+                            <ul class="text-muted text-sm mb-0">
+                                <li><strong>Final Submit (Batch Action):</strong> Once the user has processed all listed
+                                    accounts, clicking "Final Submit" will automatically update the credit limit field
+                                    in the "Customer Credit Info" screen (in Finance Enterprise) for all approved
+                                    accounts.</li>
+                                <li><strong>Audit Logging:</strong> All actions taken (Approve, Edit with reasons,
+                                    Reject with reasons, Final Submit) must be formally audit logged.</li>
+                            </ul>
+
+                        </div>
+                        <div class="modal-footer fe-panel-footer">
+                            <button type="button" class="btn btn-secondary fe-btn"
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Valuation Modal -->
+            <div class="modal fe-modal fade" id="valuationModal" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content border-0">
+                        <div class="modal-header fe-panel-header">
+                            <h5 class="modal-title m-0"><i class="fas fa-file-invoice-dollar"></i> Customer Valuation
+                                Details</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body fe-panel-body bg-light">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-4">
+                                    <div class="fe-panel mb-3">
+                                        <div class="fe-panel-header">Company Information</div>
+                                        <div class="fe-panel-body p-0">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-40">Company Reg No</th>
+                                                        <td><input type="text" id="modalValRegNo"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">VAT No</th>
+                                                        <td><input type="text" id="modalValVatNo"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Company Name</th>
+                                                        <td><input type="text" id="modalValName"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Director's Name</th>
+                                                        <td><input type="text" id="modalValDirector"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Status</th>
+                                                        <td><input type="text" id="modalValStatus"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Type of Business</th>
+                                                        <td><input type="text" id="modalValBizType"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Account Age</th>
+                                                        <td><input type="text" id="modalValAccAge"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Payment Term</th>
+                                                        <td><input type="text" id="modalValPayTerm"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Middle Column -->
+                                <div class="col-md-4">
+                                    <div class="fe-panel mb-3">
+                                        <div class="fe-panel-header">Prescription Data (NHS)</div>
+                                        <div class="fe-panel-body p-0">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-50">NHS Contractor Code</th>
+                                                        <td><input type="text" id="modalValNhsCode"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Avg Monthly Scripts</th>
+                                                        <td><input type="text" id="modalValAvgScripts"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Avg Monthly (Group)</th>
+                                                        <td><input type="text" id="modalValAvgScriptsGroup"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Annual Scripts (Group)</th>
+                                                        <td><input type="text" id="modalValAnnualScripts"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Prescription Multiple</th>
+                                                        <td><input type="text" id="modalValScriptMult"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Haircut on value</th>
+                                                        <td><input type="text" id="modalValHaircut"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr class="bg-light">
+                                                        <td colspan="2" class="p-2">
+                                                            <div
+                                                                class="d-flex justify-content-between align-items-center">
+                                                                <span class="text-muted" style="font-size: 10px;">=
+                                                                    Scripts * 9.35 * (1 - 0.5)</span>
+                                                                <span
+                                                                    class="badge bg-warning text-dark px-3 py-1 fw-normal"><i
+                                                                        class="fas fa-exclamation-triangle"></i>
+                                                                    Pharmacy</span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-md-4">
+                                    <div class="fe-panel mb-3">
+                                        <div class="fe-panel-header">Current Credit Position</div>
+                                        <div class="fe-panel-body p-0">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-40">Credit Limits</th>
+                                                        <td><input type="text" id="modalValCreditLimit"
+                                                                class="form-control form-control-sm fe-input fw-bold">
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Outstanding (Group)</th>
+                                                        <td><input type="text" id="modalValOutstanding"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Overdue (Group)</th>
+                                                        <td><input type="text" id="modalValOverdue"
+                                                                class="form-control form-control-sm fe-input text-danger fw-bold"
+                                                                style="background-color: #f9ecec;"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Direct Debit</th>
+                                                        <td><input type="text" id="modalValDD"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Credit Safe Panel -->
+                            <div class="fe-panel mb-3 border-info">
+                                <div class="fe-panel-header text-start px-3 py-2">Credit Safe</div>
+                                <div class="p-3 bg-light">
+                                    <div class="row align-items-center mb-3">
+                                        <div class="col-md-4">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-40">Company Type</th>
+                                                        <td><input type="text" id="modalValCompType"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Credit Safe Limit</th>
+                                                        <td><input type="text" id="modalValCSLimit"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-warning text-dark fw-bold">Freehold L&B Value</th>
+                                                        <td><input type="text" id="modalValFreehold"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-40">Net Assets</th>
+                                                        <td><input type="text" id="modalValNetAssets"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Less:Total Debt</th>
+                                                        <td><input type="text" id="modalValTotalDebt"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="bg-warning text-dark fw-bold">Payment History</th>
+                                                        <td>
+                                                            <div class="row mb-1">
+                                                                <div class="col-sm-12">
+                                                                    <select id="modalValPayHist" class="form-select form-select-sm fe-input py-0 h-auto" disabled title="Field managed from Customer Credit Info screen">
+                                                                        <option value="Good">Good</option>
+                                                                        <option value="Average">Average</option>
+                                                                        <option value="Poor">Poor</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                                <tbody>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white w-40">Current Ratio</th>
+                                                        <td><input type="text" id="modalValRatio"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Risk Level</th>
+                                                        <td><input type="text" id="modalValRisk"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th class="fe-label-bg text-white">Last Filed Account</th>
+                                                        <td><input type="text" id="modalValLastFiled"
+                                                                class="form-control form-control-sm fe-input"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="row pt-3 px-2">
+                                        <div class="col-md-4 pe-2">
+                                            <div class="border bg-white text-center py-4 rounded">
+                                                <h6 class="text-muted mb-2 fs-7">B&S Valuation</h6>
+                                                <h3 class="text-teal fw-bold mb-0" id="modalValBsValuation">0</h3>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 px-2">
+                                            <div class="border bg-white text-center py-4 rounded">
+                                                <h6 class="text-muted mb-2 fs-7">Existing Credit Limit (Group)</h6>
+                                                <h3 class="text-secondary fw-bold mb-0" id="modalValExistingLimit">0
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 ps-2">
+                                            <div class="border bg-white text-center py-4 rounded">
+                                                <h6 class="text-muted mb-2 fs-7">Potential Further Credit</h6>
+                                                <h3 class="text-success fw-bold mb-0" id="modalValPotentialLimit">0</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fe-panel mb-0">
+                                <div class="fe-panel-header text-start px-3 py-2">Additional Factors</div>
+                                <div class="fe-panel-body bg-light">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                        <div class="fe-panel-body py-2">
+                                            <div class="row px-2">
+                                                <div class="col-md-6 border-end">
+                                                    <div class="form-check fs-8">
+                                                        <input class="form-check-input" type="checkbox" id="modalValDirGuar" disabled title="Field managed from Customer Credit Info screen">
+                                                        <label class="form-check-label fw-bold" for="modalValDirGuar">Director's Guarantee Provided</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-check fs-8">
+                                                        <input class="form-check-input" type="checkbox" id="modalValCrossGuar" disabled title="Field managed from Customer Credit Info screen">
+                                                        <label class="form-check-label fw-bold" for="modalValCrossGuar">Cross-Company Guarantee Provided</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="fw-bold fs-7 mb-1">Payment History Notes</label>
+                                            <textarea id="modalValPayNotes" class="form-control fe-input"
+                                                rows="3"></textarea>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label class="fw-bold fs-7 mb-1">Additional Notes</label>
+                                            <textarea id="modalValExtraNotes" class="form-control fe-input"
+                                                rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer fe-panel-footer">
+                            <button type="button" class="btn btn-secondary fe-btn"
+                                data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-fe-green fe-btn"
+                                onclick="alert('Simulation: Downloading Excel File...')"><i
+                                    class="fas fa-file-excel me-1"></i> Download Excel</button>
+                            <button type="button" class="btn btn-fe-red fe-btn"
+                                onclick="alert('Simulation: Downloading PDF File...')"><i
+                                    class="fas fa-file-pdf me-1"></i> Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Success Modal (Manager) -->
+            <div class="modal fe-modal fade" id="submitSuccessModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content border-0">
+                        <div class="modal-header bg-success text-white">
+                            <h5 class="modal-title m-0"><i class="fas fa-check-circle"></i> Submission Successful</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body fe-panel-body text-center py-4">
+                            <i class="fas fa-paper-plane fa-3x text-success mb-3"></i>
+                            <h5 class="fw-bold">Records Processed</h5>
+                            <p id="submitSuccessMessage" class="text-muted">Standard accounts have been updated in Finance Enterprise.</p>
+                            <div id="highValueAlert" class="alert alert-warning d-none">
+                                <i class="fas fa-exclamation-triangle"></i> <strong>Note:</strong> <span id="highValueCount">0</span> high-value requests (>£50k) have been routed to Senior Management for final approval.
+                            </div>
+                            <button id="viewEmailBtn" class="btn btn-outline-primary d-none mt-2" onclick="openEmailMock()">
+                                <i class="fas fa-envelope-open-text"></i> View Generated Email Alert
+                            </button>
+                        </div>
+                        <div class="modal-footer fe-panel-footer">
+                            <button type="button" class="btn btn-secondary fe-btn px-4" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Mock Modal -->
+            <div class="modal fe-modal fade" id="emailMockModal" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content border-0">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title m-0"><i class="fas fa-envelope"></i> Internal Notification: High-Value Credit Review</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-0 bg-white">
+                            <div class="email-header p-3 border-bottom bg-light">
+                                <div class="mb-1"><strong>From:</strong> Finance Enterprise System <small>&lt;noreply@bs-colorama.co.uk&gt;</small></div>
+                                <div class="mb-1"><strong>To:</strong> Senior Management Team <small>&lt;senior-approvers@bs-colorama.co.uk&gt;</small></div>
+                                <div><strong>Subject:</strong> Action Required: High-Value Credit Limit Approvals (>£50k)</div>
+                            </div>
+                            <div class="email-body p-4" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6;">
+                                <p>Dear Senior Management,</p>
+                                <p>The Credit Control Manager has reviewed and proposed new credit limits for the following high-value accounts which require your final authorization:</p>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm mt-3">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Account</th>
+                                                <th>Customer Name</th>
+                                                <th>Proposed Limit</th>
+                                                <th>Manager Reason</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="emailMockTableBody">
+                                            <!-- Populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="mt-4">Please log in to the <strong>Finance Enterprise Portal</strong> under the <em>Credit Limit Auto Check</em> screen to conduct the final review.</p>
+                                
+                                <div class="mt-4 border-top pt-3">
+                                    <small class="text-muted">This is an automated system notification. Please do not reply directly to this email.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer fe-panel-footer">
+                            <button type="button" class="btn btn-secondary fe-btn" data-bs-dismiss="modal">Close Preview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

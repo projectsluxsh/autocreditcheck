@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Check Audit Log | Finance Enterprise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="fe-header d-flex align-items-center px-3">
+        <div class="logo-area d-flex align-items-center">
+            <div class="colorama-logo">B & S<br><small>COLORAMA</small></div>
+            <h2 class="ms-4 text-white mb-0 fw-bold">FINANCE ENTERPRISE</h2>
+        </div>
+        <div class="ms-auto user-info text-white">
+            <small>Welcome,<br>CHRSIL <i class="fas fa-caret-down"></i></small>
+        </div>
+    </header>
+
+    <!-- Page Wrapper -->
+    <div class="fe-page-wrapper d-flex flex-grow-1">
+
+        <!-- Sidebar Navigation -->
+        <nav class="fe-sidebar">
+            <div class="sidebar-top-icon">
+                <i class="fas fa-th-large text-secondary fa-lg"></i>
+            </div>
+            <ul class="fe-nav-menu">
+                <li class="fe-nav-item">
+                    <a href="#" class="fe-nav-link">
+                        <i class="fas fa-user-circle text-primary"></i> <span class="nav-text">Customer</span> <i
+                            class="fas fa-chevron-right ms-auto ms-2 fs-7 float-end mt-1"></i>
+                    </a>
+                    <!-- Flyout Submenu -->
+                    <ul class="fe-submenu" id="customerMenu">
+                        <li><a href="#">Customer Creation</a></li>
+                        <li><a href="#">Payment Allocation</a></li>
+                        <li><a href="#">Direct Debit</a></li>
+                        <li><a href="#">Payment Offset</a></li>
+                        <li><a href="#">Payment Rollback</a></li>
+                        <li><a href="#">Customer Reports <i class="fas fa-chevron-down float-end mt-1 fs-7"></i></a>
+                        </li>
+                        <li><a href="#">Price Group Details</a></li>
+                        <li><a href="#">Credit Analyst</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Basic Data for Customer</a></li>
+                        <li><a href="#">Monthly Account Validation</a></li>
+                        <li><a href="valuation.html">Customer Valuation</a></li>
+                        <li><a href="credit_info.html">Customer Credit Info</a></li>
+                        <li><a href="index.html">Credit Limit Auto Check</a></li>
+                        <li class="active"><a href="audit.html">Auto Check Audit Log</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="fe-main-area flex-grow-1">
+            <!-- Breadcrumb -->
+            <div class="fe-breadcrumb px-3 py-1">
+                <i class="fas fa-home"></i> CS-Management <i class="fas fa-chevron-right ms-2 me-2"></i> <a
+                    href="index.html" class="text-decoration-none">Credit Limit Auto Check</a> <i
+                    class="fas fa-chevron-right ms-2 me-2"></i> <strong>Audit Log</strong>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="container-fluid py-3 main-content">
+                <div class="fe-panel">
+                    <div class="fe-panel-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-history"></i> Credit Limit Review Audit Log</span>
+                        <a href="index.html" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left"></i> Back to
+                            Review</a>
+                    </div>
+                    <div class="fe-panel-body">
+
+                        <!-- Filter Bar -->
+                        <div class="row mb-3 pb-3 border-bottom text-sm align-items-end">
+                            <div class="col-md-3">
+                                <label class="fw-bold fs-7 mb-1 text-secondary">Date Range</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="date" class="form-control fe-input border-info">
+                                    <span class="input-group-text bg-light border-info">to</span>
+                                    <input type="date" class="form-control fe-input border-info">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="fw-bold fs-7 mb-1 text-secondary">Customer ID</label>
+                                <input type="text" class="form-control form-control-sm fe-input border-info"
+                                    placeholder="e.g. B8234">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="fw-bold fs-7 mb-1 text-secondary">Action Type</label>
+                                <select class="form-select form-select-sm fe-input border-info">
+                                    <option value="">All Actions</option>
+                                    <option>Approved</option>
+                                    <option>Approved (Edited)</option>
+                                    <option>Rejected</option>
+                                    <option>Final Submit (Batch)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary btn-sm fe-btn-blue"><i class="fas fa-filter"></i> Apply
+                                    Filters</button>
+                                <button class="btn btn-secondary btn-sm fe-btn"><i class="fas fa-undo"></i>
+                                    Reset</button>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <button class="btn btn-success btn-sm fe-btn-green mt-4"><i
+                                        class="fas fa-file-excel"></i> Export CSV</button>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="table-responsive">
+                            <table class="table fe-table table-hover table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>User</th>
+                                        <th>Customer ID</th>
+                                        <th>Customer Name</th>
+                                        <th>Action Taken</th>
+                                        <th>Old Limit</th>
+                                        <th>New Limit</th>
+                                        <th>Suggested Limit</th>
+                                        <th>Reason Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-light">
+                                        <td>
+                                            <div class="fw-bold text-sm">2026-03-05 10:45:12</div>
+                                        </td>
+                                        <td>CHRSIL</td>
+                                        <td><a href="valuation.html?id=B8790" class="fw-bold fs-7 text-decoration-none"
+                                                title="View Detail">B8790</a></td>
+                                        <td>ALLRX HEALTHCARE LIMITED</td>
+                                        <td><span class="badge status-edited">Approved (Edited)</span></td>
+                                        <td>30,000</td>
+                                        <td class="fw-bold text-success">400,000</td>
+                                        <td class="text-secondary">485,000</td>
+                                        <td class="text-muted"><small>Approved after review</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold text-sm">2026-03-05 10:44:05</div>
+                                        </td>
+                                        <td>CHRSIL</td>
+                                        <td><a href="valuation.html?id=B8234" class="fw-bold fs-7 text-decoration-none"
+                                                title="View Detail">B8234</a></td>
+                                        <td>DAVID JARVIS LTD</td>
+                                        <td><span class="badge status-approved">Approved</span></td>
+                                        <td>100,000</td>
+                                        <td class="fw-bold text-success">614,000</td>
+                                        <td class="text-secondary">614,000</td>
+                                        <td class="text-muted"><small>-</small></td>
+                                    </tr>
+                                    <tr class="bg-light">
+                                        <td>
+                                            <div class="fw-bold text-sm">2026-03-04 16:22:10</div>
+                                        </td>
+                                        <td>RAVSHA</td>
+                                        <td><a href="valuation.html?id=B9011" class="fw-bold fs-7 text-decoration-none"
+                                                title="View Detail">B9011</a></td>
+                                        <td>THOMTREE PHARMACY</td>
+                                        <td><span class="badge status-rejected">Rejected</span></td>
+                                        <td>10,000</td>
+                                        <td class="fw-bold text-danger">10,000</td>
+                                        <td class="text-secondary">25,000</td>
+                                        <td class="text-muted"><small>Credit risk too high currently based on recent
+                                                late payments.</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold text-sm">2026-03-04 16:20:00</div>
+                                        </td>
+                                        <td>SYSTEM</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td><span class="badge bg-secondary">Job Triggered</span></td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td class="text-muted"><small>Background job started. Successfully evaluated 142
+                                                accounts.</small></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination Simulation -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-2">
+                            <span class="text-muted text-sm">Showing 1 to 4 of 24 entries</span>
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                    <li class="page-item active"><a class="page-link fe-label-bg border-info"
+                                            href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link text-info" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link text-info" href="#">3</a></li>
+                                    <li class="page-item"><a class="page-link text-info" href="#">Next</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

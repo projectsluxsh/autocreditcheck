@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Valuation Form | Finance Enterprise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="fe-header d-flex align-items-center px-3">
+        <div class="logo-area d-flex align-items-center">
+            <div class="colorama-logo">B & S<br><small>COLORAMA</small></div>
+            <h2 class="ms-4 text-white mb-0 fw-bold">FINANCE ENTERPRISE</h2>
+        </div>
+        <div class="ms-auto user-info text-white">
+            <small>Welcome,<br>CHRSIL <i class="fas fa-caret-down"></i></small>
+        </div>
+    </header>
+
+    <!-- Page Wrapper -->
+    <div class="fe-page-wrapper d-flex flex-grow-1">
+
+        <!-- Sidebar Navigation -->
+        <nav class="fe-sidebar">
+            <div class="sidebar-top-icon">
+                <i class="fas fa-th-large text-secondary fa-lg"></i>
+            </div>
+            <ul class="fe-nav-menu">
+                <li class="fe-nav-item">
+                    <a href="#" class="fe-nav-link">
+                        <i class="fas fa-user-circle text-primary"></i> <span class="nav-text">Customer</span> <i
+                            class="fas fa-chevron-right ms-auto ms-2 fs-7 float-end mt-1"></i>
+                    </a>
+                    <!-- Flyout Submenu -->
+                    <ul class="fe-submenu" id="customerMenu">
+                        <li><a href="#">Customer Creation</a></li>
+                        <li><a href="#">Payment Allocation</a></li>
+                        <li><a href="#">Direct Debit</a></li>
+                        <li><a href="#">Payment Offset</a></li>
+                        <li><a href="#">Payment Rollback</a></li>
+                        <li><a href="#">Customer Reports <i class="fas fa-chevron-down float-end mt-1 fs-7"></i></a>
+                        </li>
+                        <li><a href="#">Price Group Details</a></li>
+                        <li><a href="#">Credit Analyst</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Basic Data for Customer</a></li>
+                        <li><a href="#">Monthly Account Validation</a></li>
+                        <li class="active"><a href="valuation.html">Customer Valuation</a></li>
+                        <li><a href="credit_info.html">Customer Credit Info</a></li>
+                        <li><a href="index.html">Credit Limit Auto Check</a></li>
+                        <li><a href="audit.html">Auto Check Audit Log</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="fe-main-area flex-grow-1">
+            <!-- Breadcrumb -->
+            <div class="fe-breadcrumb px-3 py-1">
+                <i class="fas fa-home"></i> CS-Management <i class="fas fa-chevron-right ms-2 me-2"></i> <a
+                    href="index.html" class="text-decoration-none">Credit Limit Auto Check</a> <i
+                    class="fas fa-chevron-right ms-2 me-2"></i>
+                <strong>Credit Valuation Assessment</strong>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="container-fluid py-3 main-content">
+                <!-- Top Search Bar Simulation -->
+                <div class="d-flex align-items-center mb-3 text-sm">
+                    <div class="me-3">
+                        <input type="radio" checked id="existing" name="custType"> <label for="existing"
+                            class="me-2">Existing
+                            Customer</label>
+                        <input type="radio" id="newType" name="custType"> <label for="newType">New Customer</label>
+                    </div>
+
+                    <div class="input-group input-group-sm rounded-0 border ms-2" style="width: 250px;">
+                        <span class="input-group-text fe-label-bg text-white border-0 fw-bold px-3">Customer ID</span>
+                        <input type="text" class="form-control border-info rounded-0" id="valCustId" value="B8234"
+                            readonly>
+                        <button class="btn btn-primary fe-btn-blue border-0 rounded-0 px-3"><i
+                                class="fas fa-search me-1"></i>
+                            Search</button>
+                    </div>
+                    <div class="input-group input-group-sm rounded-0 border ms-3" style="width: 400px;">
+                        <span class="input-group-text fe-label-bg text-white border-0 fw-bold px-3">Customer Name</span>
+                        <input type="text" class="form-control border-info rounded-0" id="valCustName"
+                            value="DAVID JARVIS LTD" readonly>
+                    </div>
+                    <div class="input-group input-group-sm rounded-0 border ms-3" style="width: 200px;">
+                        <span class="input-group-text fe-label-bg text-white border-0 fw-bold px-3">Company</span>
+                        <input type="text" class="form-control border-info rounded-0" value="LAXMI01" readonly>
+                    </div>
+
+                    <div class="ms-auto">
+                        <span class="badge w-100 fs-7 text-dark p-2 border border-warning"
+                            style="background-color: #fcf8e3;" id="groupWarning"><i
+                                class="fas fa-exclamation-triangle text-warning"></i> Group Account: 2 linked
+                            accounts</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-4">
+                        <div class="fe-panel mb-3">
+                            <div class="fe-panel-header">Company Information</div>
+                            <div class="fe-panel-body p-0">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-40">Company Reg No</th>
+                                            <td><input type="text" value="03821134"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">VAT No</th>
+                                            <td><input type="text" value="GB262173517"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Company Name</th>
+                                            <td><input type="text" value="DAVID JARVIS LTD"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Director's Name</th>
+                                            <td><input type="text" value="Mrs Jasmeet Kaur Chahal"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Status</th>
+                                            <td><input type="text" value="Active"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Type of Business</th>
+                                            <td><input type="text" value="Pharmacy"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Account Age</th>
+                                            <td><input type="text" value="Sep 24"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Payment Term</th>
+                                            <td><input type="text" value="30E"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Column -->
+                    <div class="col-md-4">
+                        <div class="fe-panel mb-3">
+                            <div class="fe-panel-header">Prescription Data (NHS)</div>
+                            <div class="fe-panel-body p-0">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-50">NHS Contractor Code</th>
+                                            <td><input type="text" value="FAG47"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Avg Monthly Scripts</th>
+                                            <td><input type="text" value="9,671"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Avg Monthly (Group)</th>
+                                            <td><input type="text" value="24,715"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Annual Scripts (Group)</th>
+                                            <td><input type="text" value="296,580"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Prescription Multiple</th>
+                                            <td><input type="text" value="9.35"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Haircut on value</th>
+                                            <td><input type="text" value="0.50"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-light">
+                                            <td colspan="2" class="p-2">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="text-muted" style="font-size: 10px;">= Scripts * 9.35 *
+                                                        (1 -
+                                                        0.5)</span>
+                                                    <span class="badge bg-warning text-dark px-3 py-1 fw-normal"><i
+                                                            class="fas fa-exclamation-triangle"></i> Pharmacy</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-4">
+                        <div class="fe-panel mb-3">
+                            <div class="fe-panel-header">Current Credit Position</div>
+                            <div class="fe-panel-body p-0">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-40">Credit Limits</th>
+                                            <td><input type="text" value="100,000"
+                                                    class="form-control form-control-sm fe-input fw-bold"
+                                                    id="valCurrentLimit">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Outstanding (Group)</th>
+                                            <td><input type="text" value="61,201"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Overdue (Group)</th>
+                                            <td><input type="text" value="63,356"
+                                                    class="form-control form-control-sm fe-input text-danger fw-bold"
+                                                    style="background-color: #f9ecec;"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Direct Debit</th>
+                                            <td><input type="text" value="No"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit Safe Panel -->
+                <div class="fe-panel mb-3 border-info">
+                    <div class="fe-panel-header text-start px-3 py-2">Credit Safe</div>
+
+                    <div class="p-3 bg-light">
+                        <div class="row align-items-center mb-3">
+                            <div class="col-md-4">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-40">Company Type</th>
+                                            <td><input type="text" value="Private limited with Share Capital"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Credit Safe Limit</th>
+                                            <td><input type="text" value="20,000"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-warning text-dark fw-bold">Freehold L&B Value</th>
+                                            <td><input type="text" class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-40">Net Assets</th>
+                                            <td><input type="text" value="-600,788"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Less:Total Debt</th>
+                                            <td><input type="text" value="71,675"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-warning text-dark fw-bold">Payment History</th>
+                                            <td>
+                                                <select class="form-select form-select-sm fe-input">
+                                                    <option>-- Select --</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <table class="table table-sm table-bordered mb-0 fe-form-table">
+                                    <tbody>
+                                        <tr>
+                                            <th class="fe-label-bg text-white w-40">Current Ratio</th>
+                                            <td><input type="text" value="0.35"
+                                                    class="form-control form-control-sm fe-input">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Risk Level</th>
+                                            <td><input type="text" value="Low Risk"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="fe-label-bg text-white">Last Filed Account</th>
+                                            <td><input type="text" value="30-06-2024"
+                                                    class="form-control form-control-sm fe-input"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row pt-3 px-2">
+                            <div class="col-md-4 pe-2">
+                                <div class="border bg-white text-center py-4 rounded">
+                                    <h6 class="text-muted mb-2 fs-7">B&S Valuation</h6>
+                                    <h3 class="text-teal fw-bold mb-0">714,049</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 px-2">
+                                <div class="border bg-white text-center py-4 rounded">
+                                    <h6 class="text-muted mb-2 fs-7">Existing Credit Limit (Group)</h6>
+                                    <h3 class="text-secondary fw-bold mb-0" id="valExistingLimitDisplay">100,000</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 ps-2">
+                                <div class="border bg-white text-center py-4 rounded">
+                                    <h6 class="text-muted mb-2 fs-7">Potential Further Credit</h6>
+                                    <h3 class="text-success fw-bold mb-0" id="valPotentialLimitDisplay">614,000</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fe-panel mb-3">
+                    <div class="fe-panel-header text-start px-3 py-2">Additional Factors</div>
+                    <div class="fe-panel-body bg-light">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-check text-sm mb-2">
+                                    <input class="form-check-input" type="checkbox" value="" id="dirGuar">
+                                    <label class="form-check-label fw-bold" for="dirGuar">Director's Guaratee?</label>
+                                </div>
+                                <div class="form-check text-sm">
+                                    <input class="form-check-input" type="checkbox" value="" id="crossGuar">
+                                    <label class="form-check-label fw-bold" for="crossGuar">Cross-company
+                                        Guaratee?</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="fw-bold fs-7 mb-1">Payment History Notes</label>
+                                <textarea class="form-control fe-input" rows="3"></textarea>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="fw-bold fs-7 mb-1">Additional Notes</label>
+                                <textarea class="form-control fe-input" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fe-panel-footer p-2 text-end bg-white border-top">
+                        <a href="index.html" class="btn btn-secondary fe-btn me-2"><i class="fas fa-arrow-left"></i>
+                            Back to
+                            Review List</a>
+                        <button class="btn btn-fe-green fw-normal py-1 px-3 me-1">Download Excel</button>
+                        <button class="btn btn-fe-red fw-normal py-1 px-3">Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Pre-fill logic based on URL params
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            const name = urlParams.get('name');
+            const current = urlParams.get('current');
+            const potential = urlParams.get('potential');
+            const group = urlParams.get('group');
+
+            if (id) document.getElementById('valCustId').value = id;
+            if (name) document.getElementById('valCustName').value = name;
+            if (current) {
+                document.getElementById('valCurrentLimit').value = current;
+                document.getElementById('valExistingLimitDisplay').innerText = current;
+            }
+            if (potential) document.getElementById('valPotentialLimitDisplay').innerText = potential;
+
+            if (group && group !== 'N/A') {
+                document.getElementById('groupWarning').innerHTML = `<i class="fas fa-exclamation-triangle text-warning"></i> Group Account: ${group}`;
+            } else {
+                document.getElementById('groupWarning').style.visibility = 'hidden';
+            }
+        });
+    </script>
+</body>
+
+</html>
